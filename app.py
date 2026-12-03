@@ -43,7 +43,7 @@ def infer(target, title, content, name, email, password, host, port):
     msg["To"] = target
     logs = None
     try:
-        with smtplib.SMTP_SSL(host, port, timeout=10) as server:
+        with smtplib.SMTP_SSL(host, port, timeout=5) as server:
             server.login(email, password)
             server.sendmail(email, [msg["To"]], msg.as_string())
 
@@ -71,8 +71,8 @@ def main():
             gr.Textbox(label=_L("发信人昵称"), value=_L("测试昵称")),
             gr.Textbox(label=_L("发信人邮箱"), placeholder="Sender"),
             gr.Textbox(label=_L("应用密钥"), placeholder="SMTP password"),
-            gr.Textbox(label=_L("SMTP 服务器"), value="smtp.163.com"),
-            gr.Slider(label=_L("端口"), minimum=0, maximum=65535, step=1, value=25),
+            gr.Textbox(label=_L("SMTP 服务器"), value="smtp.qq.com"),
+            gr.Slider(label=_L("端口"), minimum=0, maximum=65535, step=1, value=465),
         ],
         outputs=gr.TextArea(label=_L("发送状态"), buttons=["copy"]),
         flagging_mode="never",
