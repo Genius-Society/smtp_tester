@@ -43,7 +43,7 @@ def infer(target, title, content, name, email, password, host, port):
     msg["To"] = target
     logs = None
     try:
-        with smtplib.SMTP_SSL(host, port) as server:
+        with smtplib.SMTP_SSL(host, port, timeout=10) as server:
             server.login(email, password)
             server.sendmail(email, [msg["To"]], msg.as_string())
 
