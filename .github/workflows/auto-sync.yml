@@ -24,16 +24,16 @@ jobs:
 
       - name: Sync to ModelScope Studio
         if: ${{ github.event_name == 'push' }}
-        uses: worm-holes/sync-to-ms-studio-action@main
+        uses: worm-holes/sync-to-ms-action@main
         with:
           token: ${{ env.MS_TOKEN }}
-          studio: Genius-Society/smtp_tester
+          repo: Genius-Society/smtp_tester
 
       - name: Update ModelScope Studio SDK
         uses: worm-holes/upd-ms-studio-sdk-action@main
         with:
-          ms-token: ${{ env.MS_TOKEN }}
-          studio-id: Genius-Society/smtp_tester
+          token: ${{ env.MS_TOKEN }}
+          studio_id: Genius-Society/smtp_tester
 
       - name: Keep GitHub CI Active
         if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
